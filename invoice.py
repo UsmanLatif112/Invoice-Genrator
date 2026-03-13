@@ -30,13 +30,17 @@ def new_invoice():
 @invoice_bp.route('/invoice/create', methods=['POST'])
 @login_required
 def create_invoice():
-    company_id = request.form.get('company_id')
-    to_location = request.form.get('to_location', '').strip()
-    invoice_date = request.form.get('invoice_date', '').strip()
-    invoice_number = request.form.get('invoice_number', '').strip()
+    import datetime
 
-    if not company_id or not to_location or not invoice_date or not invoice_number:
-        flash('Company, To Location, Invoice Date and Invoice Number are required.', 'danger')
+    company_id = request.form.get('company_id')
+    to_company_name = request.form.get('to_company_name', '').strip()
+    to_address = request.form.get('to_address', '').strip()
+    to_phone = request.form.get('to_phone', '').strip()
+    invoice_date = request.form.get('invoice_date', '').strip()
+
+    # Updated required fields: company + all 3 "to" fields + date
+    if not company_id or not to_company_name or not to_address or not to_phone or not invoice_date:
+        flash('Company, To Company Name, To Address, To Phone and Invoice Date are required.', 'danger')
         return redirect(url_for('invoice_bp.new_invoice'))
 
     company = get_company_by_id(int(company_id))
@@ -103,6 +107,13 @@ def create_invoice():
     account_title = request.form.get('account_title', '').strip() if show_bank_details else None
     swift_code = request.form.get('swift_code', '').strip() if show_bank_details else None
 
+    # Auto-generate invoice number (e.g. INV-20260314-153045)
+    now = datetime.datetime.utcnow()
+    invoice_number = now.strftime("INV-%Y%m%d-%H%M%S")
+
+    # For now we'll store the "to" info in to_location as a combined string
+    to_location = f"{to_company_name} | {to_address} | {to_phone}"
+
     invoice_id = add_invoice(
         company_id=int(company_id),
         invoice_number=invoice_number,
@@ -121,7 +132,6 @@ def create_invoice():
     )
 
     flash('Invoice created successfully.', 'success')
-    # After success, go back to the invoice list tab
     return redirect(url_for('companies_bp.dashboard', tab='invoice'))
 
 

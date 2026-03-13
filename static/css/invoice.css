@@ -1,17 +1,36 @@
-/* Container for invoice form and view pages */
+/* Page layout */
 .invoice-page {
-    max-width: 1000px;
-    margin: 2rem auto;
+    max-width: 1100px;
+    margin: 2.5rem auto;
 }
 
-/* Card styling for the generate-invoice form */
+/* Card styling for form and list */
 .invoice-card {
     background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
 }
 
-/* Wrapper for the invoice view page */
+/* Section headers */
+.section-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+/* Sub cards (company details, VAT, totals, bank) */
+.invoice-subcard {
+    background: #f9fafb;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    padding: 0.9rem 1rem;
+}
+
+/* Invoice view wrapper if you use it */
 .invoice-wrapper {
     max-width: 900px;
     margin: 2rem auto;
@@ -30,4 +49,50 @@
 
 .invoice-meta {
     font-size: 0.9rem;
+}
+
+/* Invoice lines table */
+#invoiceLinesTable thead {
+    background: #f3f4f6;
+}
+
+#invoiceLinesTable th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6b7280;
+}
+
+#invoiceLinesTable td,
+#invoiceLinesTable th {
+    vertical-align: middle;
+}
+
+/* Totals block */
+.totals-row span {
+    font-size: 0.95rem;
+}
+
+.totals-row.totals-grand span:last-child {
+    font-size: 1.05rem;
+}
+
+/* Bank details subtle label */
+.bank-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+    margin-bottom: 0.25rem;
+}
+
+/* Button spacing in lines */
+#invoiceLinesBody .btn {
+    padding: 0.25rem 0.45rem;
+}
+
+/* Small helper text */
+.form-text-muted {
+    font-size: 0.8rem;
+    color: #6b7280;
 }
