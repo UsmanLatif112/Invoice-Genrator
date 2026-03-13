@@ -1,0 +1,26 @@
+.login-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f5132, #198754);
+    padding: 1rem;
+}
+
+.login-modal {
+    max-width: 420px;
+    width: 100%;
+    background-color: #ffffff;
+}
+
+.logo-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #198754;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text {
+    color: #ffffff;
+    font-weight: 700;
+}

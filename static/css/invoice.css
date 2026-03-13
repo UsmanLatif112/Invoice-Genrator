@@ -1,0 +1,33 @@
+/* Container for invoice form and view pages */
+.invoice-page {
+    max-width: 1000px;
+    margin: 2rem auto;
+}
+
+/* Card styling for the generate-invoice form */
+.invoice-card {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Wrapper for the invoice view page */
+.invoice-wrapper {
+    max-width: 900px;
+    margin: 2rem auto;
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.invoice-title {
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.invoice-meta {
+    font-size: 0.9rem;
+}

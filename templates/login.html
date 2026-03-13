@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="login-bg d-flex align-items-center justify-content-center">
+    <div class="login-modal shadow-lg p-4 rounded-4 bg-white">
+        <div class="text-center mb-4">
+            <div class="logo-circle mb-3">
+                <span class="logo-text">NS</span>
+            </div>
+            <h4 class="mb-1 fw-bold">NS Transport</h4>
+            <p class="text-muted mb-0">Welcome to NS Transport</p>
+        </div>
+
+        <form method="post" autocomplete="off">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    id="username"
+                    name="username"
+                    required
+                    autofocus
+                    placeholder="Enter your username"
+                >
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    name="password"
+                    required
+                    placeholder="Enter your password"
+                >
+            </div>
+            <button type="submit" class="btn btn-success w-100">
+                Login
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
